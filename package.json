@@ -1,0 +1,47 @@
+{
+  "name": "StudySprint",
+  "version": "1.0.0",
+  "description": "A lightweight deadline tracker app for students",
+  "main": "www/index.html",
+  "scripts": {
+    "serve": "ionic serve",
+    "build": "ionic build android",
+    "run": "ionic run android"
+  },
+  "dependencies": {
+    "angular": "1.5.9",
+    "angular-animate": "1.5.9",
+    "angular-sanitize": "1.5.9",
+    "angular-ui-router": "0.2.18",
+    "cordova-android": "^13.0.0",
+    "ionic": "1.3.3",
+    "jspdf": "^2.5.1"
+  },
+  "devDependencies": {
+    "cordova-plugin-android-permissions": "^1.1.5",
+    "cordova-plugin-file": "^8.1.3",
+    "cordova-plugin-file-chooser": "^1.0.1",
+    "cordova-plugin-file-opener2": "^4.0.0",
+    "gulp": "^3.9.1",
+    "gulp-concat": "^2.6.0",
+    "gulp-minify-css": "^1.2.4",
+    "gulp-rename": "^1.2.2",
+    "gulp-sass": "^2.3.1",
+    "ionic": "1.3.3"
+  },
+  "author": "StudySprint Team",
+  "license": "MIT",
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {
+      "cordova-plugin-file": {
+        "ANDROIDX_WEBKIT_VERSION": "1.4.0"
+      },
+      "cordova-plugin-file-opener2": {
+        "ANDROIDX_WEBKIT_VERSION": "1.4.0"
+      }
+    }
+  }
+}

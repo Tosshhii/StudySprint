@@ -1,0 +1,70 @@
+<ion-modal-view class="help-modal">
+    <ion-header-bar class="bar-positive">
+        <h1 class="title">How to use StudySprint</h1>
+        <button class="button button-clear" ng-click="closeHelpModal()" aria-label="Close help">
+            <i class="icon ion-close"></i>
+        </button>
+    </ion-header-bar>
+    <ion-content class="help-content">
+        <div class="help-hero">
+            <div class="help-badge">🚀</div>
+            <div>
+                <h2>Stay on top of every assignment</h2>
+                <p>Quick tips to add tasks, track progress, and export a reliable backup — all offline.</p>
+            </div>
+        </div>
+
+        <div class="help-grid">
+            <div class="help-card">
+                <div class="help-card-title">1. Add tasks</div>
+                <ul>
+                    <li>Tap the <strong>+</strong> button (bottom right).</li>
+                    <li>Enter title, choose subject, set due date <em>and optional time</em>.</li>
+                    <li>Save to see it in Active.</li>
+                </ul>
+            </div>
+            <div class="help-card">
+                <div class="help-card-title">2. Manage tasks</div>
+                <ul>
+                    <li><strong>Complete</strong>: tap the green <strong>Complete</strong> button.</li>
+                    <li><strong>Delete</strong>: tap the red trash button.</li>
+                    <li><strong>Undo</strong>: in Completed, tap Undo to move back.</li>
+                </ul>
+            </div>
+            <div class="help-card">
+                <div class="help-card-title">3. Subjects</div>
+                <ul>
+                    <li>Menu → <strong>Subjects</strong> to add/remove your own.</li>
+                    <li>Each subject keeps its own color.</li>
+                </ul>
+            </div>
+            <div class="help-card">
+                <div class="help-card-title">4. Priority labels & colors</div>
+                <ul>
+                    <li><strong>Overdue</strong> / <strong>Due Today</strong> → 🔴 Red (time-aware).</li>
+                    <li><strong>Due Tomorrow</strong> → 🟡 Yellow.</li>
+                    <li><strong>Due This Week</strong> → 🔵 Blue (Sunday–Saturday).</li>
+                    <li>Statuses consider the <em>exact due time</em> when set.</li>
+                </ul>
+            </div>
+            <div class="help-card">
+                <div class="help-card-title">5. Export backup (PDF)</div>
+                <ul>
+                    <li>Menu → <strong>Export Data</strong> to generate a PDF of Active, Completed (with done time), and Subjects.</li>
+                    <li>On Android, the PDF saves to the app’s storage: <em>Android → data → StudySprint → files</em> and attempts to open automatically.</li>
+                    <li>If your viewer can’t open app storage directly, use a file manager to navigate to the path shown in the alert.</li>
+                    <li>Tip: Wait a second after launching the app before exporting so device services are ready.</li>
+                </ul>
+            </div>
+            <div class="help-card">
+                <div class="help-card-title">6. Quick tips</div>
+                <ul>
+                    <li>Keep due dates current so priorities stay accurate.</li>
+                    <li>Use Subjects to group tasks for classes or projects.</li>
+                    <li>Works offline — libraries are bundled, no internet required.</li>
+                    <li>Responsive layout: designed for phones and tablets.</li>
+                </ul>
+            </div>
+        </div>
+    </ion-content>
+</ion-modal-view>

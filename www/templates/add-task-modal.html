@@ -1,0 +1,107 @@
+<ion-modal-view>
+    <ion-header-bar class="bar-positive">
+        <h1 class="title" id="modal-title">Add New Assignment</h1>
+        <button class="button button-clear" 
+                ng-click="closeAddTaskModal()" 
+                style="color: white;"
+                aria-label="Close modal"
+                tabindex="0">
+            <i class="icon ion-close" style="font-size: 28px;" aria-hidden="true"></i>
+        </button>
+    </ion-header-bar>
+    <ion-content class="modal-content" scroll="true">
+        <div class="modal-intro">
+            <p><i class="icon ion-information-circled"></i> Enter your assignment details below</p>
+        </div>
+        
+        <form ng-submit="addTask()">
+            <div class="list">
+                <label class="item item-input item-stacked-label modal-input">
+                    <span class="input-label"><i class="icon ion-edit" aria-hidden="true"></i> Assignment Title *</span>
+                    <input type="text" 
+                           id="task-title-input"
+                           placeholder="e.g., Math Homework Chapter 5" 
+                           ng-model="newTask.title"
+                           maxlength="100"
+                           required
+                           aria-required="true"
+                           aria-label="Enter assignment title, maximum 100 characters"
+                           aria-describedby="char-count-title">
+                    <span class="char-count" id="char-count-title" ng-if="newTask.title" aria-live="polite">{{newTask.title.length}}/100</span>
+                </label>
+                
+                <label class="item item-input item-stacked-label modal-input">
+                    <span class="input-label"><i class="icon ion-bookmark" aria-hidden="true"></i> Subject *</span>
+                    <select ng-model="newTask.subject" 
+                            id="subject-select"
+                            class="subject-select"
+                            required
+                            aria-required="true"
+                            aria-label="Select subject for assignment">
+                        <option ng-repeat="subject in subjects" value="{{subject}}">{{subject}}</option>
+                    </select>
+                </label>
+                
+                <label class="item item-input item-stacked-label modal-input">
+                    <span class="input-label"><i class="icon ion-calendar" aria-hidden="true"></i> Due Date *</span>
+                    <input type="date" 
+                           id="due-date-input"
+                           ng-model="newTask.dueDate"
+                           min="{{today}}"
+                           required
+                           aria-required="true"
+                           aria-label="Select due date for assignment"
+                           aria-describedby="date-helper">
+                    <span class="helper-text" id="date-helper">Select when this assignment is due</span>
+                </label>
+
+                <label class="item item-input item-stacked-label modal-input">
+                    <span class="input-label"><i class="icon ion-clock" aria-hidden="true"></i> Due Time</span>
+                        <input type="time" 
+                           id="due-time-input"
+                           ng-model="newTask.dueTime"
+                           ng-change="newTask.dueTime = formatTimeInput(newTask.dueTime)"
+                              step="60"
+                           aria-label="Select due time for assignment"
+                           aria-describedby="time-helper">
+                    <span class="helper-text" id="time-helper">What time is it due? (optional)</span>
+                </label>
+            </div>
+            
+            <div class="task-preview" ng-if="newTask.title">
+                <div class="preview-header">
+                    <i class="icon ion-eye"></i> Preview
+                </div>
+                <div class="preview-content">
+                    <div class="preview-title">{{newTask.title}}</div>
+                    <span class="preview-subject" 
+                          ng-style="{'background-color': getSubjectColor(newTask.subject)}">
+                        {{newTask.subject}}
+                    </span>
+                    <div class="preview-date">
+                        <i class="icon ion-calendar"></i> Due: {{newTask.dueDate | date:'fullDate'}}
+                        <span ng-if="newTask.dueTime">
+                            <br><i class="icon ion-clock"></i> {{newTask.dueTime}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="padding: 12px 16px;">
+                <button type="submit" 
+                        class="button button-block button-energized modal-submit"
+                        ng-disabled="!newTask.title || !newTask.dueDate"
+                        aria-label="Add assignment to task list"
+                        tabindex="0">
+                    <i class="icon ion-plus-circled" aria-hidden="true"></i> Add Assignment
+                </button>
+                <button type="button" 
+                        class="button button-block button-stable"
+                        ng-click="closeAddTaskModal()"
+                        style="margin-top: 8px;">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </ion-content>
+</ion-modal-view>

@@ -1,0 +1,66 @@
+<ion-side-menus ng-controller="MenuCtrl">
+    <ion-side-menu-content>
+        <ion-nav-bar class="bar-positive">
+            <ion-nav-back-button></ion-nav-back-button>
+            <ion-nav-buttons side="left">
+                <button class="button button-icon button-clear" menu-toggle="left">
+                    <i class="icon ion-navicon"></i>
+                </button>
+            </ion-nav-buttons>
+        </ion-nav-bar>
+        <ion-nav-view name="menuContent"></ion-nav-view>
+    </ion-side-menu-content>
+    
+    <ion-side-menu side="left" width="260">
+        <ion-header-bar class="bar-positive menu-header">
+            <h1 class="title">StudySprint</h1>
+        </ion-header-bar>
+        <ion-content class="menu-content-bg">
+            <!-- Compact Stats -->
+            <div class="menu-stats-compact" role="status" aria-live="polite" aria-label="Task statistics">
+                <div class="stat-compact">
+                    <div class="stat-num" aria-label="{{activeTasks}} active tasks">{{activeTasks}}</div>
+                    <div class="stat-lbl">Active</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-compact">
+                    <div class="stat-num" aria-label="{{completedTasks}} completed tasks">{{completedTasks}}</div>
+                    <div class="stat-lbl">Done</div>
+                </div>
+            </div>
+            
+            <!-- Navigation Menu -->
+            <ion-list class="menu-list">
+                <ion-item menu-close ui-sref="app.dashboard" class="menu-item" ng-class="{active: isActive('app.dashboard')}">
+                    <i class="icon ion-ios-list-outline"></i>
+                    <span>Active</span>
+                </ion-item>
+                <ion-item menu-close ui-sref="app.completed" class="menu-item" ng-class="{active: isActive('app.completed')}">
+                    <i class="icon ion-ios-checkmark-outline"></i>
+                    <span>Completed</span>
+                </ion-item>
+                <ion-item menu-close class="menu-item" ng-click="openSubjectManager()">
+                    <i class="icon ion-ios-book"></i>
+                    <span>Subjects</span>
+                </ion-item>
+                <ion-item menu-close ng-click="clearAllCompleted()" class="menu-item action-item">
+                    <i class="icon ion-trash-a"></i>
+                    <span>Clear All</span>
+                </ion-item>
+                <ion-item menu-close ng-click="exportData()" class="menu-item" aria-label="Export your data as backup">
+                    <i class="icon ion-archive"></i>
+                    <span>Export Data</span>
+                </ion-item>
+                <ion-item menu-close ng-click="openHelpModal()" class="menu-item" aria-label="View help and instructions">
+                    <i class="icon ion-help-circled"></i>
+                    <span>Help</span>
+                </ion-item>
+            </ion-list>
+            
+            <!-- App Version -->
+            <div class="menu-footer">
+                <div class="app-version">v1.0.0</div>
+            </div>
+        </ion-content>
+    </ion-side-menu>
+</ion-side-menus>

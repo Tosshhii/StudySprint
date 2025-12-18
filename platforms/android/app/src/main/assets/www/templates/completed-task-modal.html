@@ -1,0 +1,92 @@
+<ion-modal-view class="task-detail-modal">
+    <ion-header-bar class="bar-positive">
+        <h1 class="title">Completed Task Details</h1>
+        <button class="button button-clear" ng-click="closeCompletedTaskDetailModal()" aria-label="Close task details">
+            <i class="icon ion-close"></i>
+        </button>
+    </ion-header-bar>
+    <ion-content class="task-detail-content" scroll="true">
+        <div ng-if="selectedCompletedTask" class="task-detail-container">
+            <!-- Hero icon and title -->
+            <div class="detail-hero">
+                <div class="detail-hero-icon">
+                    <i class="icon ion-checkmark-circled" aria-hidden="true"></i>
+                </div>
+                <h2 class="detail-title">{{selectedCompletedTask.title}}</h2>
+            </div>
+
+            <!-- Subject badge -->
+            <div class="detail-section">
+                <span class="task-subject detail-subject" ng-style="{'background-color': selectedCompletedTask.color}">
+                    {{selectedCompletedTask.subject}}
+                </span>
+            </div>
+
+            <!-- Due date and time card -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <i class="icon ion-calendar"></i> Due Date & Time
+                </div>
+                <div class="detail-card-body">
+                    <div class="detail-row">
+                        <span class="detail-label">Date:</span>
+                        <span class="detail-value">{{formatDateShort(selectedCompletedTask.dueDate)}}</span>
+                    </div>
+                    <div class="detail-row" ng-if="selectedCompletedTask.dueTime && selectedCompletedTask.dueTime !== ''">
+                        <span class="detail-label">Time:</span>
+                        <span class="detail-value">{{formatTime(selectedCompletedTask.dueTime)}}</span>
+                    </div>
+                    <div class="detail-row" ng-if="!selectedCompletedTask.dueTime || selectedCompletedTask.dueTime === ''">
+                        <span class="detail-label">Time:</span>
+                        <span class="detail-value" style="color: #9CA3AF;">Not set</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion card -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <i class="icon ion-checkmark"></i> Completion Info
+                </div>
+                <div class="detail-card-body">
+                    <div class="detail-row">
+                        <span class="detail-label">Completed:</span>
+                        <span class="detail-value">{{formatDateShort(selectedCompletedTask.completedDate)}}<span ng-if="selectedCompletedTask.completedTime && selectedCompletedTask.completedTime !== ''"> at {{formatTime(selectedCompletedTask.completedTime)}}</span></span>
+                    </div>
+                    <div class="detail-row" ng-if="isCompletedOnTime(selectedCompletedTask)">
+                        <span class="detail-label">Status:</span>
+                        <span class="on-time-badge" style="margin: 0;">
+                            <i class="icon ion-thumbsup"></i> On Time!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meta information -->
+            <div class="detail-card">
+                <div class="detail-card-header">
+                    <i class="icon ion-information-circled"></i> Information
+                </div>
+                <div class="detail-card-body">
+                    <div class="detail-row">
+                        <span class="detail-label">Created:</span>
+                        <span class="detail-value">{{selectedCompletedTask.createdDate | date:'short'}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="detail-actions">
+                <button class="button button-block button-stable" 
+                        ng-click="moveBackToTasksFromModal(selectedCompletedTask.id)"
+                        style="background-color: #4F46E5; color: white; margin-bottom: 10px;">
+                    <i class="icon ion-reply"></i> Undo - Move Back
+                </button>
+                <button class="button button-block button-assertive" 
+                        ng-click="deleteCompletedTaskFromModal(selectedCompletedTask.id)">
+                    <i class="icon ion-trash-a" aria-hidden="true"></i> Delete Task
+                </button>
+            </div>
+        </div>
+    </ion-content>
+</ion-modal-view>

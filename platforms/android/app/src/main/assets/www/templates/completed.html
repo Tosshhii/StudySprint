@@ -1,0 +1,80 @@
+<ion-view view-title="Completed">
+    <ion-content class="content">
+        <ion-refresher pulling-text="Pull to refresh..." on-refresh="refreshCompleted()"></ion-refresher>
+        
+        <div ng-if="completedTasks.length === 0" class="no-tasks">
+            <h3 style="color: #2c3e50; margin: 20px 0 10px 0;">No Completed Tasks Yet</h3>
+            <p style="color: #7f8c8d; font-size: 15px;">Your accomplishments will appear here</p>
+            <p style="font-size: 14px; margin-top: 20px; color: #95a5a6;">
+                Mark tasks as complete to track your progress
+            </p>
+        </div>
+        
+        <div ng-if="completedTasks.length > 0">
+            <!-- Accomplishment Stats -->
+            <div class="accomplishment-stats">
+                <div class="stat-card">
+                    <div class="stat-number">{{completedTasks.length}}</div>
+                    <div class="stat-label">Tasks Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{getCompletedThisWeek()}}</div>
+                    <div class="stat-label">This Week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">{{getTopSubject()}}</div>
+                    <div class="stat-label">Top Subject</div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <i class="icon ion-trophy"></i> Your Achievements ({{completedTasks.length}})
+            </div>
+            
+            <div class="completed-list">
+                <div ng-repeat="task in completedTasks | orderBy:'-completedDate'" 
+                     class="completed-task-item"
+                     ng-click="openCompletedTaskDetailModal(task)"
+                     style="cursor: pointer;">
+                    <div class="completed-badge">
+                        <i class="icon ion-checkmark-circled"></i>
+                    </div>
+                    <div class="completed-content">
+                        <div class="completed-header">
+                            <div class="task-title completed-title">
+                                {{task.title}}
+                            </div>
+                            <span class="task-subject" ng-style="{'background-color': task.color}">
+                                {{task.subject}}
+                            </span>
+                        </div>
+                        <div class="completed-meta">
+                            <div class="meta-item">
+                                <i class="icon ion-calendar"></i>
+                                <span>Due: {{formatDateShort(task.dueDate)}}<span ng-if="task.dueTime && task.dueTime !== ''"> at {{formatTime(task.dueTime)}}</span></span>
+                            </div>
+                            <div class="meta-item success">
+                                <i class="icon ion-checkmark-round"></i>
+                                <span>Done: {{formatDateShort(task.completedDate)}}<span ng-if="task.completedTime && task.completedTime !== ''"> at {{formatTime(task.completedTime)}}</span></span>
+                            </div>
+                            <span ng-if="isCompletedOnTime(task)" class="on-time-badge">
+                                <i class="icon ion-thumbsup"></i> On Time!
+                            </span>
+                        </div>
+                        <div class="completed-actions">
+                            <button class="button button-small button-stable" 
+                                    ng-click="moveBackToTasks(task.id)"
+                                    style="background-color: #4F46E5; color: white; border: none;">
+                                <i class="icon ion-reply"></i> Undo
+                            </button>
+                            <button class="button button-small button-assertive" 
+                                    ng-click="deleteTask(task.id)">
+                                <i class="icon ion-trash-a"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ion-content>
+</ion-view>
